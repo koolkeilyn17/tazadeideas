@@ -1,4 +1,4 @@
-// Screen flow. Same order and numbers as section 4 of the prompt.
+// Screen flow. Same order and numbers as section 4 of the prompt (26 was removed).
 // type: A instructions | B timer | B2 step | C phase complete | D move the cup
 //       E stop sign | F phase title | G reminder and timer | H end of game
 // min: length of the timer in minutes. auto: the timer starts after the recording.
@@ -31,14 +31,12 @@ const SCREENS = [
   { n: 18, type: "F", img: "fase4_titulo", color: C.posc },
   { n: 19, type: "A", img: "fase4", audio: "fase4", color: C.posc },
   { n: 20, type: "A", img: "fase4.1", audio: "fase4.1", color: C.posc },
-  { n: 21, type: "B", img: "fase4.1", min: 10, color: C.posc },
+  { n: 21, type: "B", img: "fase4.1", min: 5, color: C.posc },
   { n: 22, type: "C" },
   { n: 23, type: "D", img: "mover_fase5", audio: "mover_fase5", color: C.tost },
   // Fase 5
   { n: 24, type: "F", img: "fase5_titulo", color: C.tost },
   { n: 25, type: "A", img: "fase5", audio: "fase5", color: C.tost },
-  // Screen 26 (fase5.1.png) is left out: no such image or recording was supplied. To add it:
-  // { n: 26, type: "A", img: "fase5.1", audio: "fase5.1", color: C.tost },
   { n: 27, type: "B2", img: "fase5_paso1", audio: "fase5_paso1", min: 5, auto: true, color: C.tost, circle: [1199.5, 1300, 668] },
   { n: 28, type: "B2", img: "fase5_paso2", audio: "fase5_paso2", min: 3, auto: true, color: C.tost, circle: [1185, 1270, 716] },
   { n: 29, type: "B2", img: "fase5_paso3", audio: "fase5_paso3", min: 5, auto: true, color: C.tost, circle: [1199.5, 1300, 668] },
@@ -61,8 +59,8 @@ const SCREENS = [
   { n: 43, type: "F", img: "fase7_titulo", color: C.cata },
   { n: 44, type: "A", img: "fase7_preparacion", audio: "fase7_preparacion", color: C.cata },
   { n: 45, type: "B", img: "fase7_preparacion", min: 3, color: C.cata },
-  // fase7_presentacion.png/.mp3 were not supplied: preparation image and a soft bell are used.
-  { n: 46, type: "B", img: "fase7_preparacion", min: 2, color: C.cata },
+  // Presentation: only the timer. A soft bell rings at zero.
+  { n: 46, type: "B", min: 2, color: C.cata },
   { n: 47, type: "A", img: "fase7_evaluacion", audio: "fase7_evaluacion", color: C.cata },
   { n: 48, type: "C" },
   { n: 49, type: "H", img: "cierre", audio: "cierre", color: C.cata },

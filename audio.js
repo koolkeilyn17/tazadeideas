@@ -24,20 +24,29 @@ const Sound = (() => {
   };
   const level = (t = 0.6) => ramp(!musicOn ? 0 : voice ? DUCKED : MUSIC, t);
 
-  // audio/musica.mp3 (or .m4a) is optional: without it the music button is hidden.
+  // audio/musica.mp3 is the background music. Without it the music button is hidden.
   const findMusic = async () => {
-    for (const f of ["audio/musica.mp3", "audio/musica.m4a"]) {
-      try { const r = await fetch(f); if (r.ok) { musicFile = await r.arrayBuffer(); return true; } } catch (e) {}
-    }
+    try { const r = await fetch("audio/musica.mp3"); if (r.ok) { musicFile = await r.arrayBuffer(); return true; } } catch (e) {}
     return false;
   };
   const music = findMusic();
 
+  // The song fades out at the end. The last seconds are laid over the beginning so the loop has no gap.
+  function seamless(b, overlap = 3.5) {
+    const tail = Math.round(Math.min(overlap, b.duration / 4) * b.sampleRate), len = b.length - tail;
+    const out = ctx.createBuffer(b.numberOfChannels, len, b.sampleRate);
+    for (let c = 0; c < b.numberOfChannels; c++) {
+      const from = b.getChannelData(c), to = out.getChannelData(c);
+      to.set(from.subarray(0, len));
+      for (let i = 0; i < tail; i++) to[i] = to[i] * Math.min(1, i / tail * 4) + from[len + i];
+    }
+    return out;
+  }
   async function startMusic() {
     await music;
     if (!musicFile || musicSrc) return;
     const src = musicSrc = ctx.createBufferSource();
-    try { src.buffer = await ctx.decodeAudioData(musicFile.slice(0)); } catch (e) { musicSrc = null; return; }
+    try { src.buffer = seamless(await ctx.decodeAudioData(musicFile.slice(0))); } catch (e) { musicSrc = null; return; }
     src.loop = true; src.connect(musicGain); src.start(); level(2);
   }
   // Must be called from a tap: the iPad only allows sound after one.

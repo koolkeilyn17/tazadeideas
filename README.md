@@ -17,15 +17,12 @@ Run `python -m http.server` in this folder and open http://localhost:8000
 - `app.js`: screens, navigation, timers. `audio.js`: recordings, music, bell. `sw.js`: offline copy.
 - `img/`, `audio/`: supplied files, unchanged. Some were renamed to match the prompt.
 
-After any change, raise the number in `const CACHE = "taza-v1"` in `sw.js`. Otherwise the iPad keeps the old version.
+After any change, raise the number in the `const CACHE` line in `sw.js`. Then open the app once on the iPad with internet, wait a minute, and close and reopen it.
 
-## Still missing
-| File | Now |
-|---|---|
-| `audio/musica.mp3` | No music; the music button is hidden. Add the file and it appears. |
-| `img/fase5.1.png`, `audio/fase5.1.m4a` | Screen 26 is left out. |
-| `img/fase7_presentacion.png`, `audio/fase7_presentacion.m4a` | Screen 46 shows the preparation image; a bell sounds at zero. |
-| `audio/alto2.m4a` | Uses `alto1.m4a`. |
+## Notes
+- Both Stop Sign screens play `audio/alto1.m4a`.
+- Screen 46 (presentation) is only a timer; a bell rings at zero.
+- The final reflection is led by the facilitator, outside the app.
 
 ## Font
 Century Gothic cannot be distributed with the app, so buttons and numbers use Jost (SIL Open Font License, `fonts/OFL.txt`).

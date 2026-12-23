@@ -49,8 +49,8 @@ function draw() {
   } else if (s.type === "C") card("fase_completa", 900);
   else if (s.type === "H") card(s.img, 900);
   else if (s.type === "B") {
-    crop(s.img, FULL, 62, 246, 374);
-    const b = crop("timer", CROPS.timer, 452, 46, 666);
+    if (s.img) crop(s.img, FULL, 62, 246, 374);
+    const b = crop("timer", CROPS.timer, s.img ? 452 : 257, 46, 666);
     circle(b.x + (1170.5 - b.cx) * b.k, b.y + (962 - b.cy) * b.k, 392);
   } else {
     const b = card(s.img);
@@ -86,7 +86,7 @@ function enter(dir) {
   if (s.type === "C") phaseTimer = setTimeout(go, 2000);
   if (s.auto && dir > 0) { if (used) startAsked(); else waiting = true; }
   if (s.audio && !(used && s.auto)) Sound.say(s.audio, voiceEnded);
-  const n = SCREENS[S.i + 1]; if (n) { Sound.preload(n.audio); new Image().src = `img/${n.img || "fase_completa"}.png`; }
+  const n = SCREENS[S.i + 1]; if (n) { Sound.preload(n.audio); if (n.img) new Image().src = `img/${n.img}.png`; }
 }
 const voiceEnded = () => { if (waiting) run(); };
 const go = () => { if (S.i < SCREENS.length - 1) show(S.i + 1); };
@@ -170,6 +170,8 @@ addEventListener("resize", fit); fit();
 let offline = "";
 function offlineText() { const e = $("offline"); if (e) e.textContent = offline; }
 if ("serviceWorker" in navigator) {
+  // When a new version has been downloaded, show it, but never in the middle of a game.
+  if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener("controllerchange", () => { if (!live && S.i === 0) location.reload(); });
   offline = "Preparando la app para usarla sin internet…";
   navigator.serviceWorker.register("sw.js").catch(() => { offline = "No se pudo guardar la app para usarla sin internet."; offlineText(); });
   navigator.serviceWorker.ready.then(() => { offline = "Lista para usar sin internet"; offlineText(); });
